@@ -1,0 +1,53 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-5">
+            <img src="{{ object.image.url }}" alt="{{ object.name }}" class="img-fluid border border-light rounded" width="500">
+        </div>
+
+        <div class="col-md-7">
+            <h2 class="fw-bold">{{ object.name }}</h2>
+            <p class="text-muted">{{ object.description }}</p>
+            <p>Dosage Form: {{ object.get_dosage_form_display }}</p>
+
+            <div class="price mb-3">
+                <span class="text-primary fs-4 fw-bold">₹{{ object.price }}</span>
+            </div>
+
+
+            <form action="{% url 'add-to-cart'%}" method="post">
+                {% csrf_token %}
+                <button class="btn btn-primary text-uppercase text-white flex-fill">
+                    Add to cart &nbsp;<i data-feather="shopping-cart"></i>
+                </button>
+                <input type="hidden" name="product_id" value="{{object.id}}" />
+             </form>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <ul class="nav nav-tabs" id="productTabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#side_effects">Side Effects</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#usage_instructions">Usage Instructions</a>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-3">
+            <div id="side_effects" class="tab-pane fade show active">
+                <p>{{ object.side_effects|default:"No known side effects." }}</p>
+            </div>
+
+            <div id="usage_instructions" class="tab-pane fade">
+                <p>{{ object.usage_instructions|default:"Follow your doctor's instructions." }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

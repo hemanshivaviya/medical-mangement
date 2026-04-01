@@ -1,0 +1,33 @@
+{% extends "main/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center text-primary fw-bold mb-4">
+        <i class="bi bi-file-earmark-medical"></i> Upload Your Prescription
+    </h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border p-4">
+                <div class="card-body">
+                    <p class="text-muted text-center">
+                        Upload your prescription, and our pharmacists will verify and assist you with your order.
+                    </p>
+
+                    <form action="{% url 'upload-prescription' %}" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary text-uppercase text-white">
+                                <i class="bi bi-upload"></i> Upload Prescription
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

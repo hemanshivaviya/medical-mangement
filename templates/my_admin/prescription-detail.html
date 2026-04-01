@@ -1,0 +1,90 @@
+{% extends "my_admin/base.html" %}
+
+{% block main %}
+<div class="container my-5">
+    <div class="card border border rounded">
+        <div class="card-header bg-primary text-white text-center">
+            <h3 class="mb-0"><i class="bi bi-file-earmark-medical"></i> Prescription Details</h3>
+        </div>
+
+        <div class="card-body">
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+                <div class="col">
+                    <h5 class="fw-bold"><i class="bi bi-person-circle"></i> Customer Details</h5>
+                    <p><strong>Name:</strong> {{ prescription.user.username }}</p>
+                    <p><strong>Uploaded On:</strong> {{ prescription.created_at|date:"d M Y, h:i A" }}</p>
+                    <p>
+                        <strong>Status:</strong> 
+                        {% if prescription.reviewed %}
+                            <span class="text-uppercase px-3 py-2 text-white rounded bg-success">
+                                <i class="bi bi-check-circle"></i> Reviewed
+                            </span>
+                        {% else %}
+                            <span class="text-uppercase px-3 py-2 text-white rounded bg-warning text-dark">
+                                <i class="bi bi-hourglass-split"></i> Pending Review
+                            </span>
+                        {% endif %}
+                    </p>
+
+                    <div class="mt-4">
+                        <form method="POST">
+                            {% csrf_token %}
+                            {% if not prescription.reviewed %}
+                                <button type="submit" class="btn btn-success text-uppercase text-white">
+                                    <i class="bi bi-check-lg"></i> Mark as Reviewed
+                                </button>
+                            {% else %}
+                                <button type="button" class="btn btn-secondary text-uppercase text-white" disabled>
+                                    <i class="bi bi-check2-circle"></i> Already Reviewed
+                                </button>
+                            {% endif %}
+                        </form>
+                    </div>
+
+                    {% if prescription.reviewed %}
+                    <div class="mt-3">
+                        <a href="{% url 'admin-create-order' prescription.id %}" class="btn btn-primary text-uppercase text-white">
+                            <i class="bi bi-cart-plus"></i> Create Order
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="col text-center">
+                    <h5 class="fw-bold"><i class="bi bi-image"></i> Prescription Image</h5>
+                    <a href="{{ prescription.image.url }}" data-bs-toggle="modal" data-bs-target="#imageModal">
+                        <div class="position-relative d-inline-block">
+                            <img src="{{ prescription.image.url }}" class="img-fluid rounded shadow-lg border mt-2"
+                                 style="max-width: 100%; height: auto;">
+                        </div>
+                    </a>
+                    <p class="text-muted mt-2"><i class="bi bi-search"></i> Click to enlarge</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer text-center">
+            <a href="{% url 'admin-list-prescription' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Prescriptions
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Image Preview -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <img src="{{ prescription.image.url }}" class="img-fluid rounded shadow">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

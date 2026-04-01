@@ -1,0 +1,28 @@
+{% extends "my_admin/base.html" %} 
+{% load crispy_forms_tags %} 
+
+{% block main %}
+<div class="card p-6 mt-6">
+  <div class="card-body">
+    <h4 class="card-title mb-3 text-uppercase text-danger">{{extra.form_title}}</h4>
+    
+    <form method="post" enctype="multipart/form-data">
+      <p>Are you sure you want to delete "{{ object }}"?</p>
+
+      {% csrf_token %} 
+      {{ form|crispy }}
+
+      <div class="d-flex items-center gap-3 mt-4">
+        <a href="javascript:history.back()" class="btn btn-secondary text-uppercase">Cancel</a>
+        <button
+          type="submit"
+          class="btn btn-danger text-white text-uppercase m-0 d-flex justify-content-center align-items-center gap-1"
+        >
+          Yes, Delete&nbsp;<i class="bi bi-trash"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

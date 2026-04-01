@@ -1,0 +1,111 @@
+{% extends "my_admin/base.html" %}
+
+{% block main %}
+<div class="container">    
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        <!-- Total Orders -->
+        <div class="col">
+            <div class="card border-left-primary border h-100 py-2">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h5 class="fw-bold"><i class="bi bi-basket"></i> Total Orders</h5>
+                            <h3 class="fw-bold text-primary">{{ total_orders }}</h3>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-cart4 text-primary fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Orders -->
+        <div class="col">
+            <div class="card border-left-warning border h-100 py-2">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h5 class="fw-bold"><i class="bi bi-hourglass-split"></i> Pending Orders</h5>
+                            <h3 class="fw-bold text-warning">{{ pending_orders }}</h3>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-clock-history text-warning fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Medicines -->
+        <div class="col">
+            <div class="card border-left-success border h-100 py-2">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h5 class="fw-bold"><i class="bi bi-capsule"></i> Medicines</h5>
+                            <h3 class="fw-bold text-success">{{ total_medicines }}</h3>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-capsule-pill text-success fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock Status -->
+        <div class="col">
+            <div class="card border-left-danger border h-100 py-2">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h5 class="fw-bold"><i class="bi bi-exclamation-triangle"></i> Low Stock</h5>
+                            <h3 class="fw-bold text-danger">{{ low_stock_count }}</h3>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-exclamation-circle text-danger fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users -->
+        <div class="col">
+            <div class="card border-left-info border h-100 py-2">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h5 class="fw-bold"><i class="bi bi-people"></i> Total Users</h5>
+                            <h3 class="fw-bold text-info">{{ total_users }}</h3>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-person-circle text-info fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Prescriptions -->
+        <div class="col">
+            <div class="card border-left-secondary border h-100 py-2">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h5 class="fw-bold"><i class="bi bi-file-earmark-medical"></i> Pending Prescriptions</h5>
+                            <h3 class="fw-bold text-secondary">{{ pending_prescriptions }}</h3>
+                        </div>
+                        <div class="col-auto">
+                            <i class="bi bi-file-medical text-secondary fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

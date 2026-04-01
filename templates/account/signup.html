@@ -1,0 +1,45 @@
+{% extends "account/base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+<div class="w-100 d-flex justify-content-center align-items-center min-vh-100">
+  <div class="row w-100 shadow-lg overflow-hidden">
+    
+    <!-- Hero Section -->
+    <div class="col-md-6 d-none d-md-block position-relative p-0" 
+         style="background: url({% static 'images/auth-img.jpg' %}) no-repeat center center/cover;">
+      <div class="w-100 h-100 d-flex flex-column justify-content-center align-items-center text-white text-center" 
+           style="background: rgba(0, 0, 0, 0.5);">
+        <h1 class="fs-2 fw-bold text-uppercase">Join Sahjanand Medical Store</h1>
+        <p class="fs-5">Sign up and start your journey with us.</p>
+      </div>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="col-md-6 bg-white px-4 py-5 d-flex flex-column justify-content-center align-items-center min-vh-100">
+      <div class="w-100" style="max-width: 450px; width: 90%; min-width: 280px;">
+        <h1 class="text-uppercase text-primary fs-3 fw-semibold text-center">Register Here</h1>
+        
+        <!-- Signup Form -->
+        <form method="post" class="auth-form mt-4">
+          {% csrf_token %}
+          {{ form|crispy }}
+          <button class="btn btn-primary w-100 mt-2 text-white" type="submit">Sign Up</button>
+        </form>
+
+        <!-- Login Link -->
+        <p class="text-center mt-3">
+          Already have an account? 
+          <a href="{% url 'account_login' %}" class="text-primary link-underline link-underline-opacity-0">
+            Login Here
+          </a>
+        </p>
+        
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock content %}

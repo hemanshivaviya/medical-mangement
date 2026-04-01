@@ -1,0 +1,112 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card border p-4">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold">Order #{{ order.id }}</h4>
+                    <p class="text-muted mb-0">Placed on: {{ order.created_at|date:"d M Y, h:i A" }}</p>
+                </div>
+                <span class="fw-bold text-uppercase rounded px-3 py-2
+                    {% if order.status == 'Pending' %}bg-warning text-dark
+                    {% elif order.status == 'Confirmed' %}bg-info text-white
+                    {% elif order.status == 'Delivered' %}bg-success text-white
+                    {% else %}bg-danger text-white{% endif %}">
+                    {{ order.status }}
+                </span>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="row g-4">
+                <!-- Billing Address -->
+                <div class="col-md-6">
+                    <div class="p-3 border rounded">
+                        <h6 class="fw-bold"><i class="bi bi-geo-alt"></i> Billing Address</h6>
+                        {% with address=order.user.addresses.first %}
+                        {% if address %}
+                        <p class="text-muted mb-0">
+                            <strong>{{ order.user.profile.fullname }}</strong><br>
+                            {{ address.street }}, {{ address.city }}, {{ address.state }} - {{ address.pincode }}<br>
+                            <strong>Phone:</strong> {{ order.user.profile.phone }}<br>
+                            <strong>Email:</strong> {{ order.user.email }}
+                        </p>
+                        {% else %}
+                        <p class="text-danger">No billing address found.</p>
+                        {% endif %}
+                        {% endwith %}
+                    </div>
+                </div>
+
+                <!-- Payment Details -->
+                <div class="col-md-6">
+                    <div class="p-3 border rounded">
+                        <h6 class="fw-bold"><i class="bi bi-wallet2"></i> Payment Details</h6>
+                        {% with payment=order.payments.first %}
+                        {% if payment %}
+                        <p class="text-muted mb-0">
+                            <strong>Method:</strong> {{ payment.payment_method }} <br>
+                            <strong>Transaction ID:</strong> {{ payment.transaction_id|default:"N/A" }} <br>
+                            <strong>Amount Paid:</strong> ₹{{ payment.amount|floatformat:2 }} <br>
+                            <strong>Status:</strong> 
+                            <span class="rounded text-uppercase px-2
+                                {% if payment.status == 'Completed' %}bg-success
+                                {% elif payment.status == 'Pending' %}bg-warning text-dark
+                                {% else %}bg-danger text-white{% endif %}">
+                                {{ payment.status }}
+                            </span>
+                        </p>
+                        {% else %}
+                        <p class="text-danger">No payment details found.</p>
+                        {% endif %}
+                        {% endwith %}
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <h6 class="fw-bold"><i class="bi bi-bag"></i> Items Ordered</h6>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-primary text-light">
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.items.all %}
+                        <tr>
+                            <td><i class="bi bi-capsule text-primary"></i> {{ item.medicine.name }}</td>
+                            <td>₹{{ item.medicine.price|floatformat:2 }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>₹{{ item.sub_total }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <a href="{% url 'view-orders' %}" class="btn btn-secondary px-4 py-2 text-uppercase">
+                    <i class="bi bi-arrow-left"></i> Back to Orders
+                </a>
+
+                {% if order.status == "Pending" or order.status == "Confirmed" %}
+                <form action="{% url 'cancel-order' order.id %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger px-4 py-2 text-uppercase" onclick="return confirm('Are you sure you want to cancel this order?');">
+                        <i class="bi bi-x-circle"></i> Cancel Order
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

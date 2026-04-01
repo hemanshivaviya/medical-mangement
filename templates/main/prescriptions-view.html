@@ -1,0 +1,56 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center text-primary fw-bold mb-4">
+        <i class="bi bi-file-earmark-medical"></i> My Prescriptions
+    </h2>
+
+    {% if prescriptions %}
+        <div class="accordion" id="prescriptionAccordion">
+            {% for prescription in prescriptions %}
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading{{ forloop.counter }}">
+                    <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" 
+                            type="button" data-bs-toggle="collapse" 
+                            data-bs-target="#collapse{{ forloop.counter }}" 
+                            aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" 
+                            aria-controls="collapse{{ forloop.counter }}">
+                        <i class="bi bi-calendar"></i> Uploaded on: {{ prescription.created_at|date:"d M Y, h:i A" }}
+                    </button>
+                </h2>
+
+                <div id="collapse{{ forloop.counter }}" 
+                     class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" 
+                     aria-labelledby="heading{{ forloop.counter }}" 
+                     data-bs-parent="#prescriptionAccordion">
+                    <div class="accordion-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="mb-2"><strong>Status:</strong> 
+                                    <span class="fw-bold text-uppercase rounded px-2 py-1 {% if prescription.reviewed %}bg-success{% else %}bg-warning{% endif %}">
+                                        {% if prescription.reviewed %}Reviewed{% else %}Pending{% endif %}
+                                    </span>
+                                </p>
+                            </div>
+                            <div>
+                                <a href="{{ prescription.image.url }}" target="_blank" class="btn btn-outline-primary btn-sm text-uppercase">
+                                    <i class="bi bi-eye"></i> View
+                                </a>
+                                <a href="{{ prescription.image.url }}" download class="btn btn-outline-success btn-sm text-uppercase">
+                                    <i class="bi bi-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center mt-4">
+            <i class="bi bi-exclamation-circle"></i> No prescriptions uploaded yet.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

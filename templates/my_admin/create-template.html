@@ -1,0 +1,25 @@
+{% extends "my_admin/base.html" %} 
+{% load crispy_forms_tags %} 
+{% block main %}
+
+<div class="card p-6 mt-6">
+  <div class="card-body">
+    <h4 class="card-title mb-3 text-uppercase">{{extra.form_title}}</h4>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form|crispy }}
+
+      <div class="d-flex items-center gap-3 mt-4">
+        <a href="javascript:history.back()" class="btn btn-secondary" type="button">Cancel</a>
+        <button
+          type="submit"
+          class="btn btn-primary text-white d-flex justify-content-center align-items-center gap-1"
+        >
+          Save&nbsp;<i class="bi bi-save"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

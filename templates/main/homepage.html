@@ -1,0 +1,146 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% block content %}
+
+<div
+      id="carouselExampleIndicators"
+      class="carousel slide"
+      data-bs-ride="carousel"
+    >
+      <div class="carousel-indicators">
+        <button
+          type="button"
+          data-bs-target="#carouselExampleIndicators"
+          data-bs-slide-to="0"
+          class="active"
+          aria-current="true"
+          aria-label="Slide 1"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#carouselExampleIndicators"
+          data-bs-slide-to="1"
+          aria-label="Slide 2"
+        ></button>
+      </div>
+
+      <div class="carousel-inner">
+        <!-- First Slide: Search Medicine -->
+        <div
+          class="carousel-item active"
+          style="
+            background-image: url('{% static 'images/slide-01.jpg' %}');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+          "
+        >
+          <div
+            class="carousel-caption d-flex flex-column align-items-start justify-content-center h-100 ms-3"
+          >
+            <h1 class="text-white fw-bold">Search Medicine</h1>
+            <p class="text-light">Find the right medicine quickly and easily</p>
+            <form class="d-flex" action="{% url 'shop' %}">
+              <input
+                type="text"
+                class="form-control"
+                name="query"
+                placeholder="Search for medicine..."
+              />
+              <button class="btn btn-primary text-uppercase text-white ms-2">
+                Search
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Second Slide: Upload Prescription -->
+        <div
+          class="carousel-item"
+          style="
+            background-image: url('{% static 'images/slide-02.jpg' %}');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+          "
+        >
+          <div
+            class="carousel-caption d-flex flex-column align-items-start justify-content-center h-100 ms-3"
+          >
+            <h1 class="text-white fw-bold">Upload Prescription</h1>
+            <p class="text-light">
+              Upload your prescription and get medicines delivered
+            </p>
+            <a href="{% url 'upload-prescription' %}" class="btn btn-success text-uppercase text-white">
+              <i class="bi bi-upload"></i> Upload Now
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#carouselExampleIndicators"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#carouselExampleIndicators"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+<div class="container my-5">
+    <h2 class="mb-4 text-center fw-semibold">Shop by Category</h2>
+    <div class="row gy-4">  
+        {% for category in categories %}
+            <div class="col-md-4">
+                <div class="card p-3 category-card shadow-sm">
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}" class="rounded">
+                    <div class="card-body">
+                        <h5 class="fw-bold">{{ category.name }}</h5>
+                        <p class="text-muted">{{ category.description }}</p>
+                        <a href="shop?category={{ category.name }}" class="link-underline link-underline-opacity-0">
+                            Shop Now <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center fw-semibold">Featured Medicines</h2>
+    <div class="row">
+        {% for product in products %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <div class="card border border-light shadow-sm p-3">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="card-img-top rounded">
+                <div class="card-body text-center">
+                    <h6 class="fw-bold">{{ product.name }}</h6>
+                    <p class="text-muted small">{{ product.description }}</p>
+                    <p class="text-primary fw-bold fs-5">${{ product.price }}</p>
+                    <a href="{% url 'product-detail' product.id %}" class="btn btn-primary w-100 text-white text-uppercase">View Detail</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+      <div class="text-center mt-4">
+      <a href="{% url 'shop' %}" class="btn btn-primary text-white">VIEW ALL PRODUCTS</a>
+  </div>
+
+</div>
+  
+
+{% endblock content %}

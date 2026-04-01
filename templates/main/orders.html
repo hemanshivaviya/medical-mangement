@@ -1,0 +1,62 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center text-primary fw-bold mb-4">
+        <i class="bi bi-cart-check"></i> My Orders
+    </h2>
+
+    {% if orders %}
+        <div class="table-responsive">
+            <table class="table text-center align-middle ">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th class="py-3">Order ID</th>
+                        <th class="py-3">Date</th>
+                        <th class="py-3">Status</th>
+                        <th class="py-3 text-start">Items</th>
+                        <th class="py-3">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-light">
+                    {% for order in orders %}
+                        <tr class="{% cycle 'bg-white' 'bg-light' %} border-bottom">
+                            <td class="fw-bold">#{{ order.id }}</td>
+                            <td>{{ order.created_at|date:"d M Y, h:i A" }}</td>
+                            <td>
+                                <span class="badge text-uppercase px-3 py-2 
+                                    {% if order.status == 'Pending' %}bg-warning text-dark
+                                    {% elif order.status == 'Confirmed' %}bg-info text-white
+                                    {% elif order.status == 'Delivered' %}bg-success text-white
+                                    {% else %}bg-danger text-white{% endif %}">
+                                    {{ order.status }}
+                                </span>
+                            </td>
+                            <td class="text-start">
+                                <ul class="list-unstyled mb-0 ps-3">
+                                    {% for item in order.items.all %}
+                                        <li class="py-1">
+                                            <i class="bi bi-capsule text-primary"></i> 
+                                            {{ item.medicine.name }} <span class="fw-bold">(x{{ item.quantity }})</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </td>
+                            <td>
+                                <a href="{% url 'order-detail' order.id %}" class="btn btn-sm text-uppercase btn-outline-primary px-3 py-2">
+                                    View <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center mt-5 p-4 shadow-sm">
+            <i class="bi bi-exclamation-circle fs-4"></i> 
+            <p class="mt-2 mb-0 fw-bold">You haven't placed any orders yet.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "main/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 p-4">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0"><i class="bi bi-person-circle"></i> Profile Settings</h3>
+                </div>
+                <div class="card-body border">
+                    <form method="POST" class="p-3">
+                        {% csrf_token %}
+
+                        <h5 class="mb-3 text-primary"><i class="bi bi-info-circle"></i> Personal Information</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ profile_form.fullname|as_crispy_field }}
+                            </div>
+                                <div class="col-md-6">
+                                {{ profile_form.phone|as_crispy_field }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ profile_form.date_of_birth|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ profile_form.gender|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <!-- Address Information -->
+                        <h5 class="mt-4 mb-3 text-primary"><i class="bi bi-geo-alt"></i> Address Information</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ address_form.street|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ address_form.city|as_crispy_field }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ address_form.state|as_crispy_field }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ address_form.pincode|as_crispy_field }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ address_form.country|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-success text-uppercase text-white">
+                                <i class="bi bi-check-circle"></i> Save Changes
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

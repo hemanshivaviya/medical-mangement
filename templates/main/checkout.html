@@ -1,0 +1,77 @@
+{% extends "main/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="fw-bold mb-4">Checkout</h2>
+
+    <div class="row">
+        <!-- Billing Details -->
+        <div class="col-md-8">
+            <div class="card border">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Billing Details</h5>
+                </div>
+                <div class="card-body">
+                    <h5 class="mb-3">Personal Information</h5>
+                    <div class="alert alert-light">
+                        <strong>Fullname:</strong> {{ profile.fullname }} <br>
+                        <strong>Phone:</strong> {{ profile.phone }} <br>
+                        <strong>Date of Birth:</strong> {{ profile.date_of_birth }} <br>
+                        <strong>Gender:</strong> {{ profile.get_gender_display }}
+                    </div>
+
+                    <h5 class="mt-4">Shipping Address</h5>
+                    {% if address %}
+                        <div class="alert alert-success">
+                            <strong>Current Address:</strong> <br>
+                            {{ address.street }}, {{ address.city }}, {{ address.state }} - {{ address.pincode }}, {{ address.country }}
+                        </div>
+                        <a href="{% url 'profile-settings' %}" class="btn btn-warning text-uppercase">
+                            <i class="bi bi-pencil-square"></i> Change Address
+                        </a>
+                    {% else %}
+                        <div class="alert alert-danger">
+                            <strong>No Address Found!</strong> Please add an address before proceeding.
+                        </div>
+                        <a href="{% url 'profile-settings' %}" class="btn btn-primary text-uppercase">
+                            <i class="bi bi-plus-circle"></i> Add Address
+                        </a>
+                    {% endif %}
+
+                    <form method="POST" class="mt-4">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success text-uppercase w-100 text-white">
+                            Place Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0"><i class="bi bi-receipt"></i> Your Order</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Total Items:</span> <span>{{ cart_items.count }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Cart Total:</span> <span>₹{{ subtotal }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>Shipping:</span> <span>₹{{ delivery_charge }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between fw-bold">
+                            <span>Total:</span> <span>₹{{ total }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

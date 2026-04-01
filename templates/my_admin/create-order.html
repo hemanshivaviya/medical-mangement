@@ -1,0 +1,62 @@
+{% extends "my_admin/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block main %}
+<div class="container my-5">
+    <div class="card border">
+        <div class="card-header bg-primary text-white text-center">
+            <h3>Create Order from Prescription</h3>
+        </div>
+
+        <div class="card-body">
+            <h5>Prescription Details</h5>
+            <p><strong>Customer:</strong> {{ prescription.user.username }}</p>
+            <p><strong>Uploaded On:</strong> {{ prescription.created_at|date:"d M Y, h:i A" }}</p>
+
+            <h5 class="mt-4">Select Medicines</h5>
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Select</th>
+                                <th>Medicine</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for medicine in medicines %}
+                            <tr>
+                                <td>
+                                    <input type="checkbox" name="medicines" value="{{ medicine.id }}" class="form-check-input">
+                                </td>
+                                <td>{{ medicine.name }}</td>
+                                <td>₹{{ medicine.price }}</td>
+                                <td>{{ medicine.stock.first.quantity }}</td>
+                                <td>
+                                    <input type="number" name="quantities" class="form-control" min="1" max="{{ medicine.stock.first.quantity }}">
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="submit" class="btn btn-success mt-3 text-white text-uppercase">
+                    <i class="bi bi-cart-check"></i> Create Order
+                </button>
+            </form>
+        </div>
+
+        <div class="card-footer text-end">
+            <a href="{% url 'admin-list-prescription' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Prescriptions
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
